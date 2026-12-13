@@ -3,4 +3,61 @@
 ★HomePageのカードを実装して
 
 カードをタップ可能にして
-レイアウトをレスポンシブにして
+★レイアウトをレスポンシブにして
+
+★動作する完全なコードにして
+
+タブレットの幅基準を調整して
+
+依存パッケージも含めて示して
+
+GridViewの高さ崩れを直して
+★NavigationRailも実装して
+
+テーマカラーを調整して
+
+このmain.dartのエラーを確認して
+
+HomePageをDummyDataにつないで
+
+★ModelにJSON変換を追加して
+★copyWithも全Modelに追加して
+
+
+JSON変換のユニットテストを書いて
+
+copyWithでnullを設定可能にして
+★TravelPlanSpotも実装して
+JSON変換のテストを書いて
+
+HomeViewModelを実装して
+
+バージョンを指定して追加する方法
+
+
+
+Freezed 3系に合わせて書き直して
+
+★RepositoryResultの使い方を詳しく
+
+SpotをSQLite用モデルに拡張して
+
+
+例外とFailureの使い分けを知りたい
+Result型にloading状態も加えて
+RepositoryResultのテスト例を作って
+
+
+
+
+プロジェクト新規生成
+PS C:\work> flutter create travel_collection
+
+Freezedモードの参照追加
+flutter pub add freezed_annotation json_annotation
+flutter pub add --dev build_runner freezed json_serializable
+
+Freezedモードのソースコード生成
+dart run build_runner build --delete-conflicting-outputs　ビルドモード　★　コレを実行
+dart run build_runner watch --delete-conflicting-outputs　監視モード　　★ファイル保存時自動生成
+
