@@ -1,100 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../models/spot.dart';
+import '../models/stamp_record.dart';
+import '../models/travel_plan.dart';
+import '../viewmodels/home_view_model.dart';
+import 'spot_detail_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
+    return Consumer<HomeViewModel>(
+      builder: (context, vm, child) {
+        if (vm.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-    final isDesktop = width >= 900;
+        return ListView(
+          padding: const EdgeInsets.all(16),
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('旅コレ')),
+          children: [
+            NextTravelCard(travelPlan: vm.nextTravelPlan),
 
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1400),
+            const SizedBox(height: 16),
 
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+            NearbySpotCard(spots: vm.nearbySpots),
 
-            child: isDesktop ? const _DesktopLayout() : const _MobileLayout(),
-          ),
-        ),
-      ),
-    );
-  }
-}
+            const SizedBox(height: 16),
 
-class _MobileLayout extends StatelessWidget {
-  const _MobileLayout();
+            RecentStampCard(stamps: vm.recentStamps),
 
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      children: const [
-        GreetingCard(),
+            const SizedBox(height: 16),
 
-        SizedBox(height: 16),
-
-        NextTravelCard(),
-
-        SizedBox(height: 16),
-
-        NearbySpotCard(),
-
-        SizedBox(height: 16),
-
-        RecentStampCard(),
-
-        SizedBox(height: 16),
-
-        CollectionProgressCard(),
-      ],
-    );
-  }
-}
-
-class _DesktopLayout extends StatelessWidget {
-  const _DesktopLayout();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-
-      children: [
-        Expanded(
-          child: Column(
-            children: const [
-              GreetingCard(),
-
-              SizedBox(height: 16),
-
-              NextTravelCard(),
-
-              SizedBox(height: 16),
-
-              NearbySpotCard(),
-            ],
-          ),
-        ),
-
-        const SizedBox(width: 16),
-
-        Expanded(
-          child: Column(
-            children: const [
-              RecentStampCard(),
-
-              SizedBox(height: 16),
-
-              CollectionProgressCard(),
-            ],
-          ),
-        ),
-      ],
+            CollectionProgressCard(progress: vm.progressRate),
+          ],
+        );
+      },
     );
   }
 }
@@ -128,67 +71,94 @@ class GreetingCard extends StatelessWidget {
 }
 
 class NextTravelCard extends StatelessWidget {
-  const NextTravelCard({super.key});
+  final TravelPlan? travelPlan;
+
+  const NextTravelCard({super.key, required this.travelPlan});
 
   @override
   Widget build(BuildContext context) {
+    if (travelPlan == null) {
+      return const Card(
+        child: Padding(padding: EdgeInsets.all(16), child: Text('旅行予定はありません')),
+      );
+    }
+
     return Card(
       child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.event)),
+        leading: const Icon(Icons.event),
 
-        title: const Text('長野寺社巡り'),
+        title: Text(travelPlan!.title),
 
-        subtitle: const Text('2027/05/03\nあと15日'),
-
-        trailing: FilledButton(onPressed: () {}, child: const Text('詳細')),
+        subtitle: Text('あと${travelPlan!.remainingDays}日'),
       ),
     );
   }
 }
 
 class NearbySpotCard extends StatelessWidget {
-  const NearbySpotCard({super.key});
+  final List<Spot> spots;
+
+  const NearbySpotCard({super.key, required this.spots});
 
   @override
   Widget build(BuildContext context) {
-    final spots = [
-      ('⛩️', '善光寺', '250m'),
-
-      ('🏯', '松本城', '1.2km'),
-
-      ('⛩️', '戸隠神社', '3.5km'),
-    ];
-
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+      child: Column(
+        children: spots.map((spot) {
+          return ListTile(
+            leading: Text(spot.category == '寺社' ? '⛩️' : '🏯'),
 
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+            title: Text(spot.name),
 
-          children: [
-            const Text('近くの観光地'),
-
-            const SizedBox(height: 12),
-
-            ...spots.map((spot) {
-              return ListTile(
-                leading: Text(spot.$1),
-
-                title: Text(spot.$2),
-
-                trailing: Text(spot.$3),
+            subtitle: Text(spot.distanceText),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SpotDetailPage(spotId: spot.id),
+                ),
               );
-            }),
-          ],
-        ),
+            },
+          );
+        }).toList(),
       ),
     );
   }
 }
 
 class RecentStampCard extends StatelessWidget {
-  const RecentStampCard({super.key});
+  final List<StampRecord> stamps;
+
+  const RecentStampCard({super.key, required this.stamps});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 140,
+
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+
+        itemCount: stamps.length,
+
+        itemBuilder: (context, index) {
+          final stamp = stamps[index];
+
+          return SizedBox(
+            width: 120,
+
+            child: Card(child: Center(child: Text(stamp.spotName))),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class CollectionProgressCard extends StatelessWidget {
+  final double progress;
+
+  const CollectionProgressCard({super.key, required this.progress});
 
   @override
   Widget build(BuildContext context) {
@@ -197,70 +167,12 @@ class RecentStampCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
 
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-            const Text('最近取得したスタンプ'),
+            LinearProgressIndicator(value: progress),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
 
-            SizedBox(
-              height: 130,
-
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-
-                children: [_stamp('善光寺'), _stamp('松本城'), _stamp('戸隠神社')],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _stamp(String title) {
-    return Container(
-      width: 120,
-      margin: const EdgeInsets.only(right: 12),
-
-      child: Card(
-        color: Colors.green.shade50,
-
-        child: Center(child: Text(title)),
-      ),
-    );
-  }
-}
-
-class CollectionProgressCard extends StatelessWidget {
-  const CollectionProgressCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    const total = 120;
-    const completed = 38;
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            const Text('コレクション進捗'),
-
-            const SizedBox(height: 16),
-
-            const Text(
-              '$completed / $total',
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 12),
-
-            LinearProgressIndicator(value: completed / total),
+            Text('${(progress * 100).round()}%'),
           ],
         ),
       ),

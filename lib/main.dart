@@ -1,11 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'pages/main_navigation_page.dart';
+import 'repositories/dummy/dummy_spot_repository.dart';
+import 'repositories/dummy/dummy_stamp_repository.dart';
+import 'repositories/dummy/dummy_travel_plan_repository.dart';
+import 'viewmodels/home_view_model.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => HomeViewModel(
+            travelPlanRepository: DummyTravelPlanRepository(),
 
-  runApp(const TabiColleApp());
+            spotRepository: DummySpotRepository(),
+
+            stampRepository: DummyStampRepository(),
+          )..load(),
+        ),
+      ],
+
+      child: const TabiColleApp(),
+    ),
+  );
 }
 
 class TabiColleApp extends StatelessWidget {

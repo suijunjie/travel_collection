@@ -47,8 +47,31 @@ SpotをSQLite用モデルに拡張して
 Result型にloading状態も加えて
 RepositoryResultのテスト例を作って
 
+★Repository経由にリファクタして
+DummyDataのサンプルを作って
+エラー状態もViewModelに追加して
 
+★RepositoryをInterface化して
+SQLite DataSourceを実装して
+Repositoryの単体テストを書いて
 
+★SpotDetailPageを作って
+SQLite実装に進めて
+
+★SpotDetailViewModelを追加して
+画面遷移を実装して
+SpotDetailPageを見やすく整えて
+
+★SpotDetailPageをViewModelにつないで
+チェックインをRepositoryに保存して
+
+既存コードに合わせて全体を整理して
+画像選択を実装して
+★GPSチェックインを追加して
+
+位置情報の権限処理を改善して
+チェックイン結果を保存して
+距離を画面に表示して
 
 プロジェクト新規生成
 PS C:\work> flutter create travel_collection
