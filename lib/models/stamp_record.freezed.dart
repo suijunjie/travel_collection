@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StampRecord {
 
- int get id; int get spotId; String get spotName; String get imagePath; DateTime get acquiredAt; double get latitude; double get longitude;
+ int get id; int get spotId; String get spotName; String get imagePath; String get stampImagePath; DateTime get acquiredAt; double get latitude; double get longitude;
 /// Create a copy of StampRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $StampRecordCopyWith<StampRecord> get copyWith => _$StampRecordCopyWithImpl<Stam
 @override
 bool operator ==(Object other) {
   final _this = this as StampRecord;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StampRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.spotId, _this.spotId) || other.spotId == _this.spotId)&&(identical(other.spotName, _this.spotName) || other.spotName == _this.spotName)&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath)&&(identical(other.acquiredAt, _this.acquiredAt) || other.acquiredAt == _this.acquiredAt)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StampRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.spotId, _this.spotId) || other.spotId == _this.spotId)&&(identical(other.spotName, _this.spotName) || other.spotName == _this.spotName)&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath)&&(identical(other.stampImagePath, _this.stampImagePath) || other.stampImagePath == _this.stampImagePath)&&(identical(other.acquiredAt, _this.acquiredAt) || other.acquiredAt == _this.acquiredAt)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StampRecord;
-  return Object.hash(runtimeType,_this.id,_this.spotId,_this.spotName,_this.imagePath,_this.acquiredAt,_this.latitude,_this.longitude);
+  return Object.hash(runtimeType,_this.id,_this.spotId,_this.spotName,_this.imagePath,_this.stampImagePath,_this.acquiredAt,_this.latitude,_this.longitude);
 }
 
 @override
 String toString() {
   final _this = this as StampRecord;
-  return 'StampRecord(id: ${_this.id}, spotId: ${_this.spotId}, spotName: ${_this.spotName}, imagePath: ${_this.imagePath}, acquiredAt: ${_this.acquiredAt}, latitude: ${_this.latitude}, longitude: ${_this.longitude})';
+  return 'StampRecord(id: ${_this.id}, spotId: ${_this.spotId}, spotName: ${_this.spotName}, imagePath: ${_this.imagePath}, stampImagePath: ${_this.stampImagePath}, acquiredAt: ${_this.acquiredAt}, latitude: ${_this.latitude}, longitude: ${_this.longitude})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $StampRecordCopyWith<$Res>  {
   factory $StampRecordCopyWith(StampRecord value, $Res Function(StampRecord) _then) = _$StampRecordCopyWithImpl;
 @useResult
 $Res call({
- int id, int spotId, String spotName, String imagePath, DateTime acquiredAt, double latitude, double longitude
+ int id, int spotId, String spotName, String imagePath, String stampImagePath, DateTime acquiredAt, double latitude, double longitude
 });
 
 
@@ -71,12 +71,13 @@ class _$StampRecordCopyWithImpl<$Res>
 
 /// Create a copy of StampRecord
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? spotId = null,Object? spotName = null,Object? imagePath = null,Object? acquiredAt = null,Object? latitude = null,Object? longitude = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? spotId = null,Object? spotName = null,Object? imagePath = null,Object? stampImagePath = null,Object? acquiredAt = null,Object? latitude = null,Object? longitude = null,}) {
   return _then(StampRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,spotId: null == spotId ? _self.spotId : spotId // ignore: cast_nullable_to_non_nullable
 as int,spotName: null == spotName ? _self.spotName : spotName // ignore: cast_nullable_to_non_nullable
 as String,imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String,stampImagePath: null == stampImagePath ? _self.stampImagePath : stampImagePath // ignore: cast_nullable_to_non_nullable
 as String,acquiredAt: null == acquiredAt ? _self.acquiredAt : acquiredAt // ignore: cast_nullable_to_non_nullable
 as DateTime,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
 as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int spotId,  String spotName,  String imagePath,  DateTime acquiredAt,  double latitude,  double longitude)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int spotId,  String spotName,  String imagePath,  String stampImagePath,  DateTime acquiredAt,  double latitude,  double longitude)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StampRecord() when $default != null:
-return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.stampImagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acqui
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int spotId,  String spotName,  String imagePath,  DateTime acquiredAt,  double latitude,  double longitude)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int spotId,  String spotName,  String imagePath,  String stampImagePath,  DateTime acquiredAt,  double latitude,  double longitude)  $default,) {final _that = this;
 switch (_that) {
 case _StampRecord():
-return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.stampImagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acqui
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int spotId,  String spotName,  String imagePath,  DateTime acquiredAt,  double latitude,  double longitude)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int spotId,  String spotName,  String imagePath,  String stampImagePath,  DateTime acquiredAt,  double latitude,  double longitude)?  $default,) {final _that = this;
 switch (_that) {
 case _StampRecord() when $default != null:
-return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.stampImagePath,_that.acquiredAt,_that.latitude,_that.longitude);case _:
   return null;
 
 }
@@ -221,13 +222,14 @@ return $default(_that.id,_that.spotId,_that.spotName,_that.imagePath,_that.acqui
 @JsonSerializable()
 
 class _StampRecord implements StampRecord {
-  const _StampRecord({required this.id, required this.spotId, required this.spotName, required this.imagePath, required this.acquiredAt, required this.latitude, required this.longitude});
+  const _StampRecord({required this.id, required this.spotId, required this.spotName, required this.imagePath, this.stampImagePath = '', required this.acquiredAt, required this.latitude, required this.longitude});
   factory _StampRecord.fromJson(Map<String, dynamic> json) => _$StampRecordFromJson(json);
 
 @override final  int id;
 @override final  int spotId;
 @override final  String spotName;
 @override final  String imagePath;
+@override@JsonKey() final  String stampImagePath;
 @override final  DateTime acquiredAt;
 @override final  double latitude;
 @override final  double longitude;
@@ -245,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StampRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.spotId, spotId) || other.spotId == spotId)&&(identical(other.spotName, spotName) || other.spotName == spotName)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.acquiredAt, acquiredAt) || other.acquiredAt == acquiredAt)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StampRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.spotId, spotId) || other.spotId == spotId)&&(identical(other.spotName, spotName) || other.spotName == spotName)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.stampImagePath, stampImagePath) || other.stampImagePath == stampImagePath)&&(identical(other.acquiredAt, acquiredAt) || other.acquiredAt == acquiredAt)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,spotId,spotName,imagePath,acquiredAt,latitude,longitude);
+    return Object.hash(runtimeType,id,spotId,spotName,imagePath,stampImagePath,acquiredAt,latitude,longitude);
 }
 
 @override
 String toString() {
-    return 'StampRecord(id: $id, spotId: $spotId, spotName: $spotName, imagePath: $imagePath, acquiredAt: $acquiredAt, latitude: $latitude, longitude: $longitude)';
+    return 'StampRecord(id: $id, spotId: $spotId, spotName: $spotName, imagePath: $imagePath, stampImagePath: $stampImagePath, acquiredAt: $acquiredAt, latitude: $latitude, longitude: $longitude)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$StampRecordCopyWith<$Res> implements $StampRecordCopyWith
   factory _$StampRecordCopyWith(_StampRecord value, $Res Function(_StampRecord) _then) = __$StampRecordCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int spotId, String spotName, String imagePath, DateTime acquiredAt, double latitude, double longitude
+ int id, int spotId, String spotName, String imagePath, String stampImagePath, DateTime acquiredAt, double latitude, double longitude
 });
 
 
@@ -284,12 +286,13 @@ class __$StampRecordCopyWithImpl<$Res>
 
 /// Create a copy of StampRecord
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? spotId = null,Object? spotName = null,Object? imagePath = null,Object? acquiredAt = null,Object? latitude = null,Object? longitude = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? spotId = null,Object? spotName = null,Object? imagePath = null,Object? stampImagePath = null,Object? acquiredAt = null,Object? latitude = null,Object? longitude = null,}) {
   return _then(_StampRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,spotId: null == spotId ? _self.spotId : spotId // ignore: cast_nullable_to_non_nullable
 as int,spotName: null == spotName ? _self.spotName : spotName // ignore: cast_nullable_to_non_nullable
 as String,imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String,stampImagePath: null == stampImagePath ? _self.stampImagePath : stampImagePath // ignore: cast_nullable_to_non_nullable
 as String,acquiredAt: null == acquiredAt ? _self.acquiredAt : acquiredAt // ignore: cast_nullable_to_non_nullable
 as DateTime,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
 as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable

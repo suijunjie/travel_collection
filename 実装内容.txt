@@ -73,6 +73,14 @@ SpotDetailPageを見やすく整えて
 チェックイン結果を保存して
 距離を画面に表示して
 
+
+★次は image_picker + camera + GPSチェックイン を SpotDetailViewModel に接続すると、「旅コレ」のコア機能が動き始めます。
+また、実機でカメラ撮影中にAndroidがアプリ画面を破棄した場合に備え、将来的には ImagePicker.retrieveLostData() による復旧も追加するのがおすすめです。
+
+
+
+
+
 プロジェクト新規生成
 PS C:\work> flutter create travel_collection
 
@@ -81,6 +89,7 @@ flutter pub add freezed_annotation json_annotation
 flutter pub add --dev build_runner freezed json_serializable
 
 Freezedモードのソースコード生成
+dart run build_runner build
 dart run build_runner build --delete-conflicting-outputs　ビルドモード　★　コレを実行
 dart run build_runner watch --delete-conflicting-outputs　監視モード　　★ファイル保存時自動生成
 

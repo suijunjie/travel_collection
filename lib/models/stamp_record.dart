@@ -14,6 +14,8 @@ abstract class StampRecord with _$StampRecord {
 
     required String imagePath,
 
+    @Default('') String stampImagePath,
+
     required DateTime acquiredAt,
 
     required double latitude,
