@@ -1,24 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+// ページ
 import 'pages/main_navigation_page.dart';
+
+// Dummy Repository
 import 'repositories/dummy/dummy_spot_repository.dart';
-import 'repositories/dummy/dummy_stamp_repository.dart';
 import 'repositories/dummy/dummy_travel_plan_repository.dart';
+
+// SQLite Repository
+import 'repositories/sqlite/sqlite_stamp_repository.dart';
+
+// ViewModel
 import 'viewmodels/home_view_model.dart';
+import 'viewmodels/stamp_view_model.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => HomeViewModel(
+        // スタンプRepository
+        Provider<SqliteStampRepository>(create: (_) => SqliteStampRepository()),
+
+        // ホーム画面
+        ChangeNotifierProvider<HomeViewModel>(
+          create: (context) => HomeViewModel(
             travelPlanRepository: DummyTravelPlanRepository(),
 
             spotRepository: DummySpotRepository(),
 
-            stampRepository: DummyStampRepository(),
+            stampRepository: context.read<SqliteStampRepository>(),
           )..load(),
+        ),
+
+        // スタンプ帳
+        ChangeNotifierProvider<StampViewModel>(
+          create: (context) =>
+              StampViewModel(repository: context.read<SqliteStampRepository>())
+                ..load(),
         ),
       ],
 
@@ -37,6 +58,7 @@ class TabiColleApp extends StatelessWidget {
 
       debugShowCheckedModeBanner: false,
 
+      // Material3テーマ
       theme: ThemeData(
         useMaterial3: true,
 
@@ -59,6 +81,14 @@ class TabiColleApp extends StatelessWidget {
             }
 
             return const TextStyle(fontWeight: FontWeight.w500);
+          }),
+
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return IconThemeData(color: Colors.green.shade700, size: 28);
+            }
+
+            return const IconThemeData(color: Colors.grey, size: 24);
           }),
         ),
       ),

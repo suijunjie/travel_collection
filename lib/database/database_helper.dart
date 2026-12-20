@@ -32,7 +32,7 @@ class DatabaseHelper {
             stamp_image_path TEXT NOT NULL,
             acquired_at TEXT NOT NULL,
             latitude REAL NOT NULL,
-            longitude REAL NOT NULL,
+            longitude REAL NOT NULL
           )
         ''');
       },
@@ -52,7 +52,7 @@ class DatabaseHelper {
         'stamp_image_path': stamp.stampImagePath,
         'acquired_at': stamp.acquiredAt.toIso8601String(),
         'latitude': stamp.latitude,
-        'longitude': stamp.longitude,
+        'longitude': stamp.longitude
       });
     });
   }

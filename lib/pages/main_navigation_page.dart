@@ -54,12 +54,12 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                 NavigationRailDestination(
                   icon: Icon(Icons.route_outlined),
                   selectedIcon: Icon(Icons.route),
-                  label: Text('旅行'),
+                  label: Text('旅行プラン'),
                 ),
                 NavigationRailDestination(
                   icon: Icon(Icons.person_outline),
                   selectedIcon: Icon(Icons.person),
-                  label: Text('マイ'),
+                  label: Text('マイページ'),
                 ),
               ],
             ),
@@ -104,13 +104,13 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
           NavigationDestination(
             icon: Icon(Icons.route_outlined),
             selectedIcon: Icon(Icons.route),
-            label: '旅行',
+            label: '旅行プラン',
           ),
 
           NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
-            label: 'マイ',
+            label: 'マイページ',
           ),
         ],
       ),

@@ -54,9 +54,11 @@ class SpotDetailViewModel extends ChangeNotifier {
   String? get stampImagePath => _stampImagePath;
 
   String? get errorMessage => _errorMessage;
+
   bool get isSavingPhoto => _isSavingPhoto;
 
   String? get photoError => _photoError;
+
   List<StampRecord> _visitHistory = [];
 
   Spot? get spot => _spot;
@@ -109,7 +111,11 @@ class SpotDetailViewModel extends ChangeNotifier {
 
     try {
       final current = await locationService.getCurrentPosition();
-
+      debugPrint(
+        '現在地: '
+        '${current.latitude}, '
+        '${current.longitude}',
+      );
       final distance = locationService.calculateDistanceMeters(
         startLat: current.latitude,
         startLng: current.longitude,
@@ -119,7 +125,7 @@ class SpotDetailViewModel extends ChangeNotifier {
 
       _distanceMeters = distance;
 
-      if (distance <= 100 && current.accuracy <= 50) {
+      if (distance <= 2000 && current.accuracy <= 50) {
         _isCheckedIn = true;
 
         _checkedInLatitude = current.latitude;

@@ -21,6 +21,9 @@ class HomeViewModel extends ChangeNotifier {
   final StampRepository stampRepository;
 
   TravelPlan? _nextTravelPlan;
+  int _stampCount = 0;
+
+  int get stampCount => _stampCount;
 
   List<Spot> _nearbySpots = [];
 
@@ -39,7 +42,7 @@ class HomeViewModel extends ChangeNotifier {
   double get progressRate {
     const total = 120;
 
-    return _recentStamps.length / total;
+    return (_stampCount / total).clamp(0.0, 1.0);
   }
 
   Future<void> load() async {
@@ -52,6 +55,10 @@ class HomeViewModel extends ChangeNotifier {
     _nearbySpots = await spotRepository.getNearbySpots();
 
     _recentStamps = await stampRepository.getRecentStamps();
+
+    final allStamps = await stampRepository.getAllStamps();
+
+    _stampCount = allStamps.length;
 
     _isLoading = false;
 

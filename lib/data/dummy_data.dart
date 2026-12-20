@@ -13,6 +13,38 @@ class DummyData {
 
   static const List<Spot> nearbySpots = [
     Spot(
+      id: 9999,
+      name: 'テスト観光スポット1',
+      category: '公園',
+      prefecture: 'テスト用',
+      latitude: 36.650000,
+      longitude: 138.180000,
+      distanceKm: 0,
+      visited: false,
+    ),
+    Spot(
+      id: 9998,
+      name: 'テスト観光スポット2',
+      category: '公園',
+      prefecture: 'テスト用2',
+      latitude: 36.650000,
+      longitude: 138.180000,
+      distanceKm: 0,
+      visited: false,
+    ),
+
+    Spot(
+      id: 9997,
+      name: 'テスト観光スポット3',
+      category: '公園',
+      prefecture: 'テスト用',
+      latitude: 36.650000,
+      longitude: 138.180000,
+      distanceKm: 0,
+      visited: false,
+    ),
+
+    Spot(
       id: 1,
       name: '善光寺',
       category: '寺社',

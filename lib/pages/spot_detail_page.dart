@@ -13,6 +13,8 @@ import '../repositories/sqlite/sqlite_stamp_repository.dart';
 import '../services/location_service.dart';
 import '../viewmodels/spot_detail_view_model.dart';
 import '../widgets/custom_stamp_widget.dart';
+import '../viewmodels/stamp_view_model.dart';
+import '../viewmodels/home_view_model.dart';
 
 class SpotDetailPage extends StatelessWidget {
   const SpotDetailPage({super.key, required this.spotId});
@@ -187,6 +189,21 @@ class _SpotDetailViewState extends State<_SpotDetailView> {
 
                     final success = await vm.createStamp(generatedPath);
 
+                    if (!context.mounted) return;
+
+                    if (success) {
+                      await Future.wait([
+                        context.read<StampViewModel>().refresh(),
+                        context.read<HomeViewModel>().load(),
+                      ]);
+
+                      if (!context.mounted) return;
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('🎉 スタンプを取得しました！')),
+                      );
+                    }
+
                     if (!success) {
                       await File(generatedPath).delete();
                     }
@@ -247,7 +264,7 @@ class _HeroImage extends StatelessWidget {
 }
 
 class SpotInfoCard extends StatelessWidget {
-  const SpotInfoCard({required this.spot});
+  const SpotInfoCard({super.key, required this.spot});
 
   final Spot spot;
 

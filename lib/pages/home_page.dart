@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/spot.dart';
-import '../models/stamp_record.dart';
+//import '../models/stamp_record.dart';
 import '../models/travel_plan.dart';
 import '../viewmodels/home_view_model.dart';
 import 'spot_detail_page.dart';
+import '../widgets/recent_stamp_card.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -22,6 +23,10 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
 
           children: [
+            const GreetingCard(),
+
+            const SizedBox(height: 16),
+
             NextTravelCard(travelPlan: vm.nextTravelPlan),
 
             const SizedBox(height: 16),
@@ -30,7 +35,7 @@ class HomePage extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            RecentStampCard(stamps: vm.recentStamps),
+            RecentStampCard(),
 
             const SizedBox(height: 16),
 
@@ -121,35 +126,6 @@ class NearbySpotCard extends StatelessWidget {
             },
           );
         }).toList(),
-      ),
-    );
-  }
-}
-
-class RecentStampCard extends StatelessWidget {
-  final List<StampRecord> stamps;
-
-  const RecentStampCard({super.key, required this.stamps});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 140,
-
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-
-        itemCount: stamps.length,
-
-        itemBuilder: (context, index) {
-          final stamp = stamps[index];
-
-          return SizedBox(
-            width: 120,
-
-            child: Card(child: Center(child: Text(stamp.spotName))),
-          );
-        },
       ),
     );
   }
