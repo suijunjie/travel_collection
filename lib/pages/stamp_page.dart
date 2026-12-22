@@ -5,6 +5,10 @@ import 'package:provider/provider.dart';
 
 import '../models/stamp_record.dart';
 import '../viewmodels/stamp_view_model.dart';
+import 'debug_tools_page.dart';
+import 'stamp_detail_page.dart';
+
+import 'package:flutter/foundation.dart';
 
 class StampPage extends StatelessWidget {
   const StampPage({super.key});
@@ -15,28 +19,33 @@ class StampPage extends StatelessWidget {
       builder: (context, vm, child) {
         return Scaffold(
           appBar: AppBar(
-            title: Text(
-              'スタンプ帳 (${vm.stampCount}件)',
-            ),
+            title: Text('スタンプ帳 (${vm.stampCount}件)'),
             actions: [
+              // 開発中だけ表示
+              if (kDebugMode)
+                IconButton(
+                  tooltip: '開発者メニュー',
+                  icon: const Icon(Icons.developer_mode),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const DebugToolsPage()),
+                    );
+                  },
+                ),
               IconButton(
                 tooltip: '更新',
-                onPressed: vm.isLoading
-                    ? null
-                    : vm.refresh,
+                onPressed: vm.isLoading ? null : vm.refresh,
                 icon: const Icon(Icons.refresh),
               ),
             ],
           ),
 
           body: vm.isLoading && vm.stamps.isEmpty
-              ? const Center(
-                  child: CircularProgressIndicator(),
-                )
-              : vm.errorMessage != null &&
-                      vm.stamps.isEmpty
-                  ? _ErrorView(vm: vm)
-                  : _StampGrid(vm: vm),
+              ? const Center(child: CircularProgressIndicator())
+              : vm.errorMessage != null && vm.stamps.isEmpty
+              ? _ErrorView(vm: vm)
+              : _StampGrid(vm: vm),
         );
       },
     );
@@ -44,9 +53,7 @@ class StampPage extends StatelessWidget {
 }
 
 class _StampGrid extends StatelessWidget {
-  const _StampGrid({
-    required this.vm,
-  });
+  const _StampGrid({required this.vm});
 
   final StampViewModel vm;
 
@@ -61,18 +68,16 @@ class _StampGrid extends StatelessWidget {
           final columns = width >= 1200
               ? 5
               : width >= 900
-                  ? 4
-                  : width >= 600
-                      ? 3
-                      : 2;
+              ? 4
+              : width >= 600
+              ? 3
+              : 2;
 
           return CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               if (vm.isLoading)
-                const SliverToBoxAdapter(
-                  child: LinearProgressIndicator(),
-                ),
+                const SliverToBoxAdapter(child: LinearProgressIndicator()),
 
               if (vm.errorMessage != null)
                 SliverToBoxAdapter(
@@ -80,9 +85,7 @@ class _StampGrid extends StatelessWidget {
                     padding: const EdgeInsets.all(12),
                     child: Text(
                       vm.errorMessage!,
-                      style: const TextStyle(
-                        color: Colors.red,
-                      ),
+                      style: const TextStyle(color: Colors.red),
                     ),
                   ),
                 ),
@@ -102,10 +105,7 @@ class _StampGrid extends StatelessWidget {
 
                         SizedBox(height: 16),
 
-                        Text(
-                          'まだスタンプがありません',
-                          style: TextStyle(fontSize: 18),
-                        ),
+                        Text('まだスタンプがありません', style: TextStyle(fontSize: 18)),
 
                         SizedBox(height: 8),
 
@@ -122,19 +122,13 @@ class _StampGrid extends StatelessWidget {
                 SliverPadding(
                   padding: const EdgeInsets.all(12),
                   sliver: SliverGrid(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final stamp = vm.stamps[index];
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final stamp = vm.stamps[index];
 
-                        return _StampCard(
-                          stamp: stamp,
-                        );
-                      },
-                      childCount: vm.stamps.length,
-                    ),
+                      return _StampCard(stamp: stamp);
+                    }, childCount: vm.stamps.length),
 
-                    gridDelegate:
-                        SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: columns,
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
@@ -149,10 +143,9 @@ class _StampGrid extends StatelessWidget {
     );
   }
 }
+
 class _StampCard extends StatelessWidget {
-  const _StampCard({
-    required this.stamp,
-  });
+  const _StampCard({required this.stamp});
 
   final StampRecord stamp;
 
@@ -171,8 +164,18 @@ class _StampCard extends StatelessWidget {
       elevation: 2,
 
       child: InkWell(
-        onTap: () {
-          _showDetail(context);
+        onTap: () async {
+          final deleted = await Navigator.push<bool>(
+            context,
+            MaterialPageRoute(builder: (_) => StampDetailPage(stamp: stamp)),
+          );
+
+          if (!context.mounted) return;
+
+          if (deleted == true) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('スタンプを削除しました')));
+          }
         },
 
         child: Column(
@@ -186,19 +189,11 @@ class _StampCard extends StatelessWidget {
                       cacheWidth: 500,
                       errorBuilder: (_, error, stack) {
                         return const Center(
-                          child: Icon(
-                            Icons.broken_image_outlined,
-                            size: 48,
-                          ),
+                          child: Icon(Icons.broken_image_outlined, size: 48),
                         );
                       },
                     )
-                  : const Center(
-                      child: Icon(
-                        Icons.photo_outlined,
-                        size: 48,
-                      ),
-                    ),
+                  : const Center(child: Icon(Icons.photo_outlined, size: 48)),
             ),
 
             Padding(
@@ -210,18 +205,14 @@ class _StampCard extends StatelessWidget {
                     stamp.spotName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
 
                   const SizedBox(height: 4),
 
                   Text(
                     _formatDate(stamp.acquiredAt),
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall,
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),
@@ -238,9 +229,7 @@ class _StampCard extends StatelessWidget {
       builder: (dialogContext) {
         return Dialog(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: 500,
-            ),
+            constraints: const BoxConstraints(maxWidth: 500),
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -248,9 +237,7 @@ class _StampCard extends StatelessWidget {
                 children: [
                   Text(
                     stamp.spotName,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
 
                   const SizedBox(height: 16),
@@ -263,19 +250,14 @@ class _StampCard extends StatelessWidget {
                         File(stamp.stampImagePath),
                         fit: BoxFit.contain,
                         errorBuilder: (_, error, stack) {
-                          return const Icon(
-                            Icons.broken_image,
-                            size: 80,
-                          );
+                          return const Icon(Icons.broken_image, size: 80);
                         },
                       ),
                     ),
 
                   const SizedBox(height: 16),
 
-                  Text(
-                    '取得日: ${_formatDate(stamp.acquiredAt)}',
-                  ),
+                  Text('取得日: ${_formatDate(stamp.acquiredAt)}'),
 
                   const SizedBox(height: 8),
 
@@ -302,10 +284,9 @@ class _StampCard extends StatelessWidget {
     );
   }
 }
+
 class _ErrorView extends StatelessWidget {
-  const _ErrorView({
-    required this.vm,
-  });
+  const _ErrorView({required this.vm});
 
   final StampViewModel vm;
 
@@ -317,18 +298,11 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 64,
-              color: Colors.red,
-            ),
+            const Icon(Icons.error_outline, size: 64, color: Colors.red),
 
             const SizedBox(height: 16),
 
-            Text(
-              vm.errorMessage ?? 'エラーが発生しました',
-              textAlign: TextAlign.center,
-            ),
+            Text(vm.errorMessage ?? 'エラーが発生しました', textAlign: TextAlign.center),
 
             const SizedBox(height: 16),
 

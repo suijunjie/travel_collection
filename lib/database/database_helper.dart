@@ -1,5 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:flutter/foundation.dart';
 
 import '../models/stamp_record.dart';
 
@@ -52,7 +53,7 @@ class DatabaseHelper {
         'stamp_image_path': stamp.stampImagePath,
         'acquired_at': stamp.acquiredAt.toIso8601String(),
         'latitude': stamp.latitude,
-        'longitude': stamp.longitude
+        'longitude': stamp.longitude,
       });
     });
   }
@@ -80,5 +81,59 @@ class DatabaseHelper {
     final db = await database;
 
     await db.delete('stamp_records', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // 開発用テストスタンプID
+  static const int debugSpotId = 9999;
+  // テストスタンプが存在するか確認
+  Future<bool> hasDebugStamp() async {
+    final db = await database;
+
+    final result = await db.query(
+      'stamp_records',
+      columns: ['spot_id'],
+      where: 'spot_id = ?',
+      whereArgs: [debugSpotId],
+      limit: 1,
+    );
+
+    return result.isNotEmpty;
+  }
+
+  // テストスタンプ登録
+  Future<void> insertDebugStamp({
+    required String imagePath,
+    required String stampImagePath,
+  }) async {
+    if (!kDebugMode) {
+      throw StateError('テストスタンプはDebugモードでのみ登録できます');
+    }
+
+    final db = await database;
+
+    await db.insert('stamp_records', {
+      'spot_id': debugSpotId,
+      'spot_name': 'テスト観光スポット',
+      'photo_path': imagePath,
+      'stamp_image_path': stampImagePath,
+      'acquired_at': DateTime.now().toIso8601String(),
+      'latitude': 36.650000,
+      'longitude': 138.180000,
+    }, conflictAlgorithm: ConflictAlgorithm.abort);
+  }
+
+  // テストスタンプ削除
+  Future<int> deleteDebugStamp() async {
+    if (!kDebugMode) {
+      throw StateError('テストデータはDebugモードでのみ削除できます');
+    }
+
+    final db = await database;
+
+    return db.delete(
+      'stamp_records',
+      where: 'spot_id = ?',
+      whereArgs: [debugSpotId],
+    );
   }
 }

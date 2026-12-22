@@ -4,9 +4,7 @@ import '../models/stamp_record.dart';
 import '../repositories/interfaces/stamp_repository.dart';
 
 class StampViewModel extends ChangeNotifier {
-  StampViewModel({
-    required StampRepository repository,
-  }) : _repository = repository;
+  StampViewModel({required this._repository});
 
   final StampRepository _repository;
 
@@ -20,8 +18,7 @@ class StampViewModel extends ChangeNotifier {
 
   bool _disposed = false;
 
-  List<StampRecord> get stamps =>
-      List.unmodifiable(_stamps);
+  List<StampRecord> get stamps => List.unmodifiable(_stamps);
 
   bool get isLoading => _isLoading;
 
@@ -69,17 +66,17 @@ class StampViewModel extends ChangeNotifier {
   Future<bool> deleteStamp(int id) async {
     try {
       await _repository.deleteStamp(id);
-
-      await load();
-
-      return _errorMessage == null;
     } catch (e) {
       _errorMessage = '削除エラー: $e';
-
       _notify();
-
       return false;
     }
+
+    // 削除後の一覧更新
+    await load();
+
+    // SQLiteからの削除が成功していればtrue
+    return true;
   }
 
   void clearError() {
